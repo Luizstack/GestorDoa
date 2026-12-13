@@ -32,7 +32,7 @@ app.use("/api/relatorios", autenticar, somenteCoordenador, relatoriosRoutes);
 app.use("/api", (req, res) => res.status(404).json({ erro: "Rota não encontrada." }));
 
 // Tratamento central de erros: mensagens claras em vez de erro 500 genérico
-app.use((erro, req, res, next) => {
+app.use((erro, req, res, _next) => {
   if (erro.type === "entity.parse.failed") return res.status(400).json({ erro: "JSON inválido." });
   if (erro.status) return res.status(erro.status).json({ erro: erro.message, ...erro.extra });
   if (erro.code === "ER_DUP_ENTRY") return res.status(409).json({ erro: "Já existe um registro com esses dados." });
